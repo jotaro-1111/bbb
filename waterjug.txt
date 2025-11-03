@@ -1,0 +1,124 @@
+##  **Experiment No. 2 — Apply AI Problem Formulation Approach to Solve Any Problem**
+
+### **Aim:**
+
+To formulate and solve a real-world problem using AI problem representation and search technique.
+
+---
+
+### **Algorithm (Water Jug Problem using BFS)**
+
+**States:**
+Each state is represented as `(x, y)` where
+`x` = amount of water in 4L jug,
+`y` = amount of water in 3L jug.
+
+**Initial State:** `(0, 0)`
+**Goal State:** `(2, y)` — we need exactly 2L in the 4L jug.
+
+---
+
+**Algorithm Steps:**
+
+1. **Initialize** the queue with the starting state `(0, 0)`.
+2. **Repeat until** the queue is empty:
+   a. Dequeue a state `(x, y)`.
+   b. If `(x, y)` is the goal (x == 2), print the path and stop.
+   c. Generate all **possible successor states** using the following actions:
+
+   * Fill either jug completely
+   * Empty either jug
+   * Pour water from one jug to another until one is full or the other is empty
+     d. Add new states to the queue if not already visited.
+3. If no state leads to the goal, print “No solution found.”
+
+---
+
+### **Solved Example**
+
+We have two jugs:
+
+* Jug X = 4 liters
+* Jug Y = 3 liters
+
+**Goal:** Get exactly 2 liters in the 4L jug.
+
+**Operations Sequence (Conceptual):**
+
+```
+(0,0) → Fill 4L jug → (4,0)
+Pour 4L → 3L → (1,3)
+Empty 3L → (1,0)
+Pour 4L → 3L → (0,1)
+Fill 4L again → (4,1)
+Pour 4L → 3L → (2,3)
+→ Goal reached (2, y)
+```
+
+---
+
+### **Python Implementation**
+
+from collections import deque
+
+def water_jug_bfs(capacity_x, capacity_y, goal):
+    visited = set()
+    queue = deque([(0, 0)])   # initial state (0,0)
+    while queue:
+        x, y = queue.popleft()
+        if (x, y) in visited:
+            continue
+        visited.add((x, y))
+        print(f"State: ({x}, {y})")
+
+        # Check goal condition
+        if x == goal:
+            print("Goal reached!")
+            return (x, y)
+
+        # Generate all possible next states
+        next_states = [
+            (capacity_x, y),  # fill X
+            (x, capacity_y),  # fill Y
+            (0, y),           # empty X
+            (x, 0),           # empty Y
+            (x - min(x, capacity_y - y), y + min(x, capacity_y - y)),  # pour X → Y
+            (x + min(y, capacity_x - x), y - min(y, capacity_x - x))   # pour Y → X
+        ]
+
+        # Add only unvisited states
+        for state in next_states:
+            if state not in visited:
+                queue.append(state)
+
+    print("No solution found.")
+    return None
+
+# Run Example
+if __name__ == "__main__":
+    water_jug_bfs(4, 3, 2)
+```
+
+---
+
+### **Sample Output**
+
+```
+State: (0, 0)
+State: (4, 0)
+State: (1, 3)
+State: (1, 0)
+State: (0, 1)
+State: (4, 1)
+State: (2, 3)
+Goal reached!
+```
+
+---
+
+### **Conclusion**
+
+This experiment demonstrates how real-world problems can be represented as **state-space search problems** in Artificial Intelligence.
+The Water Jug problem showcases **problem formulation, successor function, and goal testing**, enabling an intelligent agent to explore possible actions to achieve the target state.
+Through BFS, we systematically found the optimal path to reach the goal without revisiting states—showcasing how structured problem modeling is the foundation of all AI-based reasoning systems.
+

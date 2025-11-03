@@ -1,0 +1,199 @@
+
+
+## **Experiment No. 4 — Apply Uninformed Search on Given Problem**
+
+### **Aim:**
+
+To implement **Uninformed Search Algorithms** such as **Depth Limited Search (DLS)** and **Iterative Deepening Depth First Search (IDDFS)** to explore a given problem space.
+
+---
+
+### **Algorithm (Pseudo Code)**
+
+#### **Algorithm 1: Depth Limited Search (DLS)**
+
+```
+Algorithm DepthLimitedSearchDLS(Node, Goal, Limit)
+1.  If Node = Goal then 
+        return [Node]
+2.  Else if Limit = 0 then 
+        return None
+3.  For each Child in Successors(Node) do
+4.       Result ← DepthLimitedSearch(Child, Goal, Limit - 1)
+5.       If Result ≠ None then
+6.            return [Node] + Result
+7.  Return None
+EndAlgorithm
+```
+
+---
+
+#### **Algorithm 2: Iterative Deepening Depth First Search (IDDFS)**
+
+```
+Algorithm IDDFS(Start, Goal, MaxDepth)
+1.  For depth = 0 to MaxDepth do
+2.       Result ← DLS(Start, Goal, depth)
+3.       If Result ≠ None then
+4.            Return Result
+5.  Return None
+EndAlgorithm
+```
+
+---
+
+### **Sample Numerical Example (Problem Description)**
+
+**Given Graph:**
+
+```
+A → B, C  
+B → D, E  
+C → F  
+E → H  
+```
+
+We want to **find a path from ‘A’ (Start) to ‘H’ (Goal)** using **Uninformed Search**.
+
+---
+
+#### **Depth Limited Search Example**
+
+Let limit = 3
+
+**Step-by-step Traversal:**
+
+1. Start from A
+2. Explore B (limit=2) → Explore D (limit=1) → Dead end
+3. Backtrack → Explore E (limit=1) → Explore H (limit=0) → Goal Found ✅
+
+**Result:** Path found = `[A, B, E, H]`
+
+---
+
+#### **Iterative Deepening DFS Example**
+
+Perform DLS repeatedly with increasing limit until goal found:
+
+| Depth Limit | Path Explored         | Goal Found |
+| ----------- | --------------------- | ---------- |
+| 0           | A                     | ❌          |
+| 1           | A → B → C             | ❌          |
+| 2           | A → B → D → E → C → F | ❌          |
+| 3           | A → B → E → H         | ✅          |
+
+**Result:** Path found = `[A, B, E, H]`
+
+---
+
+### **Program Code Implemented**
+
+```python
+# ----- Depth Limited Search -----
+def depth_limited_search(graph, start, goal, limit):
+    def dls(node, goal, limit, path):
+        path.append(node)
+        if node == goal:
+            return path
+        if limit <= 0:
+            path.pop()
+            return None
+
+        for neighbor in graph.get(node, []):
+            result = dls(neighbor, goal, limit - 1, path)
+            if result:
+                return result
+        path.pop()
+        return None
+
+    return dls(start, goal, limit, [])
+
+
+# ----- Iterative Deepening Depth First Search -----
+def dls(graph, node, goal, limit, path):
+    path.append(node)
+    if node == goal:
+        return path
+    if limit <= 0:
+        path.pop()
+        return None
+
+    for neighbor in graph.get(node, []):
+        result = dls(graph, neighbor, goal, limit - 1, path)
+        if result:
+            return result
+    path.pop()
+    return None
+
+
+def iddfs(graph, start, goal, max_depth):
+    for depth in range(max_depth + 1):
+        print(f"Searching at depth limit = {depth}")
+        path = dls(graph, start, goal, depth, [])
+        if path:
+            return path
+    return None
+
+
+# ----- Example Graph -----
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['H'],
+    'F': [],
+    'H': []
+}
+
+# ----- Test Cases -----
+print("\n--- Depth Limited Search ---")
+path1 = depth_limited_search(graph, 'A', 'H', 3)
+print("Depth-Limited Search Path:", path1)
+
+print("\n--- Iterative Deepening DFS ---")
+path2 = iddfs(graph, 'A', 'H', 4)
+print("Iterative Deepening DFS Path:", path2)
+```
+
+---
+
+### **Output (Test Cases)**
+
+#### **Test Case 1:**
+
+```
+Start: A | Goal: H | Limit: 3
+Depth-Limited Search Path: ['A', 'B', 'E', 'H']
+```
+
+#### **Test Case 2:**
+
+```
+Start: A | Goal: F | Limit: 2
+Depth-Limited Search Path: ['A', 'C', 'F']
+```
+
+#### **Test Case 3:**
+
+```
+Start: A | Goal: D | Limit: 2
+Depth-Limited Search Path: ['A', 'B', 'D']
+```
+
+#### **Test Case 4 (IDDFS):**
+
+```
+Searching at depth limit = 0
+Searching at depth limit = 1
+Searching at depth limit = 2
+Searching at depth limit = 3
+Iterative Deepening DFS Path: ['A', 'B', 'E', 'H']
+```
+
+---
+
+### **Conclusion:**
+
+The **Depth Limited Search** explores the graph only up to a defined limit, preventing infinite recursion in cyclic or deep graphs.
+The **Iterative Deepening DFS** combines the advantages of DFS (low memory) and BFS (completeness), making it highly effective when the search depth is unknown.

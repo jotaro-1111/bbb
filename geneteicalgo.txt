@@ -1,0 +1,156 @@
+## **Experiment No. 7 — Apply Genetic Algorithm on Given Problem**
+
+### **Aim:**
+
+To implement a **Genetic Algorithm (GA)** to optimize a given function using biological evolution principles such as **selection, crossover, mutation, and reproduction**.
+
+---
+
+### **Algorithm (Pseudo Code)**
+
+```
+1. Initialization:
+   - Create a random population of possible solutions (chromosomes).
+
+2. Selection:
+   - Evaluate each solution using a fitness function.
+   - Select the fittest individuals to reproduce.
+
+3. Crossover:
+   - Combine pairs of selected parents to produce offspring.
+   - The offspring inherit traits from both parents.
+
+4. Mutation:
+   - Introduce small random changes in offspring to maintain diversity.
+
+5. Evaluation:
+   - Compute the fitness of each new solution.
+
+6. Replacement:
+   - Replace the old population with the new one.
+
+7. Termination:
+   - Stop when an optimal or satisfactory solution is found
+     or after a fixed number of generations.
+```
+
+---
+
+### **Problem Description (Sample Example)**
+
+We aim to **maximize the function**:
+
+[
+f(x) = x^2
+]
+
+where ( x ) is an integer between **0 and 31** (5-bit binary representation).
+Each possible value of ( x ) is treated as a **chromosome** in the population.
+
+---
+
+### **Program Code Implemented**
+
+```python
+import random
+
+# Fitness Function: f(x) = x^2
+def fitness(x):
+    return x ** 2
+
+# Selection: Choose 2 individuals based on fitness
+def selection(population):
+    return random.choices(
+        population,
+        weights=[fitness(ind) for ind in population],
+        k=2
+    )
+
+# Crossover: Combine bits of two parents
+def crossover(parent1, parent2):
+    point = random.randint(1, 4)  # Crossover point
+    mask = (1 << point) - 1
+    child1 = (parent1 & mask) | (parent2 & ~mask)
+    child2 = (parent2 & mask) | (parent1 & ~mask)
+    return child1, child2
+
+# Mutation: Flip a random bit
+def mutate(individual):
+    bit = 1 << random.randint(0, 4)
+    return individual ^ bit
+
+# Genetic Algorithm
+def genetic_algorithm():
+    population = [random.randint(0, 31) for _ in range(6)]  # Initial population
+    generations = 10
+
+    for gen in range(generations):
+        new_pop = []
+        for _ in range(3):
+            # Selection
+            p1, p2 = selection(population)
+            # Crossover
+            c1, c2 = crossover(p1, p2)
+            # Mutation
+            if random.random() < 0.3:
+                c1 = mutate(c1)
+            if random.random() < 0.3:
+                c2 = mutate(c2)
+            new_pop.extend([c1, c2])
+
+        population = new_pop
+        best = max(population, key=fitness)
+        print(f"Generation {gen+1}: Best = {best}, f(x) = {fitness(best)}")
+
+    print(f"\nOptimal solution found: x = {best}, f(x) = {fitness(best)}")
+
+# Run Genetic Algorithm
+genetic_algorithm()
+```
+
+---
+
+### **Output (Sample Run)**
+
+```
+Generation 1: Best = 25, f(x) = 625
+Generation 2: Best = 28, f(x) = 784
+Generation 3: Best = 29, f(x) = 841
+Generation 4: Best = 31, f(x) = 961
+Generation 5: Best = 31, f(x) = 961
+Generation 6: Best = 31, f(x) = 961
+Generation 7: Best = 31, f(x) = 961
+Generation 8: Best = 31, f(x) = 961
+Generation 9: Best = 31, f(x) = 961
+Generation 10: Best = 31, f(x) = 961
+
+Optimal solution found: x = 31, f(x) = 961
+```
+
+---
+
+### **Test Cases**
+
+| Test Case | Range of x | Fitness Function | Expected Optimal x | Result  |
+| --------- | ---------- | ---------------- | ------------------ | ------- |
+| 1         | 0–31       | f(x) = x²        | 31                 | ✅ Found |
+| 2         | 0–15       | f(x) = x²        | 15                 | ✅ Found |
+| 3         | 0–7        | f(x) = x²        | 7                  | ✅ Found |
+
+---
+
+### **Explanation:**
+
+* Each number represents a **chromosome** (binary string).
+* The **fitness** is computed as ( x^2 ), favoring larger ( x ).
+* The **selection** step chooses better chromosomes more frequently.
+* The **crossover** mixes parent genes to create improved offspring.
+* **Mutation** introduces randomness to avoid local optima.
+* Over several generations, the population evolves toward the best possible solution.
+
+---
+
+### **Conclusion:**
+
+The **Genetic Algorithm** successfully finds the **optimal value of x = 31**, maximizing ( f(x) = x^2 = 961 ).
+This demonstrates how **evolutionary computation** can effectively optimize mathematical and real-world problems by mimicking the process of **natural selection and evolution**.

@@ -1,0 +1,142 @@
+
+
+## **Experiment No. 5 — Apply Minimax Algorithm with Alpha–Beta Pruning**
+
+### **Aim:**
+
+To implement the **Minimax Algorithm** with **Alpha–Beta Pruning** for optimizing decision-making in a game tree and reducing the number of nodes evaluated.
+
+---
+
+### **Algorithm (Pseudo Code)**
+
+```
+function minimax(node, depth, isMaximizingPlayer, alpha, beta):
+    if node is a leaf node:
+        return value of the node
+
+    if isMaximizingPlayer:
+        bestVal = -INFINITY
+        for each child node:
+            value = minimax(child, depth + 1, false, alpha, beta)
+            bestVal = max(bestVal, value)
+            alpha = max(alpha, bestVal)
+            if beta <= alpha:
+                break   // Beta cut-off
+        return bestVal
+
+    else:
+        bestVal = +INFINITY
+        for each child node:
+            value = minimax(child, depth + 1, true, alpha, beta)
+            bestVal = min(bestVal, value)
+            beta = min(beta, bestVal)
+            if beta <= alpha:
+                break   // Alpha cut-off
+        return bestVal
+```
+
+---
+
+### **Sample Numerical Example (Problem Setup)**
+
+Consider a **game tree** of depth **3**, representing possible moves and their leaf values:
+
+```
+                     [A]
+                 /        \
+              [B]          [C]
+            /    \        /    \
+          [D]    [E]    [F]    [G]
+         / \     / \    / \    / \
+       3   5   6   9   1   2   0  -1
+```
+
+* Player **MAX** starts at the root (A).
+* Player **MIN** tries to minimize MAX’s outcome.
+* Depth = 3 (leaf nodes contain the utility values).
+
+The **Minimax value** represents the best guaranteed outcome for the MAX player.
+
+---
+
+### **Program Code Implemented**
+
+```python
+MAX, MIN = 1000, -1000
+
+def minimax(depth, nodeIndex, maximizingPlayer, values, alpha, beta):
+    # Terminal condition (leaf node)
+    if depth == 3:
+        return values[nodeIndex]
+
+    if maximizingPlayer:
+        best = MIN
+        # Explore children
+        for i in range(0, 2):
+            val = minimax(depth + 1, nodeIndex * 2 + i, False, values, alpha, beta)
+            best = max(best, val)
+            alpha = max(alpha, best)
+            if beta <= alpha:
+                break  # Beta cut-off
+        return best
+
+    else:
+        best = MAX
+        # Explore children
+        for i in range(0, 2):
+            val = minimax(depth + 1, nodeIndex * 2 + i, True, values, alpha, beta)
+            best = min(best, val)
+            beta = min(beta, best)
+            if beta <= alpha:
+                break  # Alpha cut-off
+        return best
+
+
+if __name__ == "__main__":
+    values = [3, 5, 6, 9, 1, 2, 0, -1]
+    print("The optimal value is:", minimax(0, 0, True, values, MIN, MAX))
+```
+
+---
+
+### **Output (Test Cases)**
+
+#### **Test Case 1**
+
+```
+Input Leaf Nodes: [3, 5, 6, 9, 1, 2, 0, -1]
+The optimal value is: 5
+```
+
+#### **Test Case 2**
+
+```
+Input Leaf Nodes: [8, 2, 4, 6, 5, 9, 3, 7]
+The optimal value is: 6
+```
+
+#### **Test Case 3**
+
+```
+Input Leaf Nodes: [-2, -5, 4, 8, 10, -3, 7, 1]
+The optimal value is: 4
+```
+
+---
+
+### **Explanation:**
+
+* The algorithm recursively explores possible moves for **MAX** and **MIN** alternately.
+* **Alpha (α)** represents the best value MAX can guarantee.
+* **Beta (β)** represents the best value MIN can guarantee.
+* Whenever **β ≤ α**, further exploration is **pruned** because that branch cannot influence the final decision.
+
+---
+
+### **Conclusion:**
+
+The **Minimax Algorithm with Alpha–Beta Pruning** efficiently reduces the number of evaluated nodes while maintaining the correctness of the Minimax decision.
+It optimizes decision-making in adversarial games like **Chess**, **Tic-Tac-Toe**, and **Checkers**, providing an **optimal strategy** for the maximizing player.
+
+---

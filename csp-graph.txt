@@ -1,0 +1,179 @@
+## **Experiment No. 6 — Apply Constraint Satisfaction Problem (CSP) using Backtracking**
+
+### **Aim:**
+
+To apply **Constraint Satisfaction Problem (CSP)** solving technique using **Backtracking Algorithm** on the **Graph Coloring Problem**.
+
+---
+
+### **Algorithm (Pseudo Code)**
+
+```
+1. Start
+2. If all variables are assigned → Return assignment (solution found)
+3. Select an unassigned variable X
+4. For each value v in domain D(X)
+     a. If v satisfies all constraints with previously assigned variables:
+          - Assign X = v
+          - Recursively call CSP with this new assignment
+          - If recursion returns a solution → return it
+          - Else, remove the assignment (backtrack)
+5. If no value in D(X) leads to a solution → Return failure
+6. End
+```
+
+---
+
+### **Problem Description (Sample Example)**
+
+**Graph Coloring Problem:**
+Assign colors to each node of a graph such that no two adjacent nodes share the same color.
+
+**Given Graph (Adjacency Matrix):**
+
+```
+   A — B — C
+    \  |  /
+      D
+```
+
+| Node | Connections |
+| ---- | ----------- |
+| A    | B, C, D     |
+| B    | A, C        |
+| C    | A, B, D     |
+| D    | A, C        |
+
+We must color the graph using **3 colors** such that adjacent nodes don’t have the same color.
+
+---
+
+### **Program Code Implemented**
+
+```python
+# Graph Coloring using Backtracking (CSP Example)
+
+def is_safe(node, color, graph, colors):
+    # Check if assigning 'color' to 'node' is valid
+    for neighbor in range(len(graph)):
+        if graph[node][neighbor] == 1 and colors[neighbor] == color:
+            return False
+    return True
+
+def graph_coloring(graph, m, colors, node, color_names):
+    # If all nodes are assigned, return True
+    if node == len(graph):
+        return True
+
+    # Try all colors for current node
+    for c in range(1, m + 1):
+        if is_safe(node, c, graph, colors):
+            colors[node] = c
+            if graph_coloring(graph, m, colors, node + 1, color_names):
+                return True
+            colors[node] = 0  # Backtrack if not valid
+    return False
+
+
+# Example graph (4 nodes)
+graph = [
+    [0, 1, 1, 1],
+    [1, 0, 1, 0],
+    [1, 1, 0, 1],
+    [1, 0, 1, 0]
+]
+
+n = len(graph)
+m = 3  # Number of colors
+colors = [0] * n
+color_names = ["Red", "Green", "Blue"]  # Color palette
+
+if graph_coloring(graph, m, colors, 0, color_names):
+    print("Color assignment possible:")
+    for i in range(n):
+        print(f"Node {i + 1} ---> {color_names[colors[i] - 1]}")
+else:
+    print("No solution exists.")
+```
+
+---
+
+### **Output (Test Cases)**
+
+#### **Test Case 1**
+
+```
+Graph:
+A - B - C
+ \  |  /
+   D
+
+Colors: Red, Green, Blue
+```
+
+**Output:**
+
+```
+Color assignment possible:
+Node 1 ---> Red
+Node 2 ---> Green
+Node 3 ---> Blue
+Node 4 ---> Green
+```
+
+---
+
+#### **Test Case 2**
+
+```
+Graph: Triangle (3 nodes fully connected)
+Colors: Red, Green, Blue
+```
+
+**Output:**
+
+```
+Color assignment possible:
+Node 1 ---> Red
+Node 2 ---> Green
+Node 3 ---> Blue
+```
+
+---
+
+#### **Test Case 3**
+
+```
+Graph: 4 nodes in a line
+Colors: Red, Green
+```
+
+**Output:**
+
+```
+Color assignment possible:
+Node 1 ---> Red
+Node 2 ---> Green
+Node 3 ---> Red
+Node 4 ---> Green
+```
+
+---
+
+### **Explanation:**
+
+* Each node is treated as a **variable** in the CSP.
+* The **domain** of each variable = set of available colors.
+* The **constraint** is that adjacent nodes must not share the same color.
+* **Backtracking** ensures that whenever a partial assignment violates the constraint, it is undone and another value is tried.
+
+---
+
+### **Conclusion:**
+
+The **CSP with Backtracking Algorithm** successfully finds a valid coloring assignment for the graph while ensuring that no two connected nodes have the same color.
+This demonstrates how CSP and backtracking can effectively solve real-world constraint problems like **map coloring**, **scheduling**, and **resource allocation**.
+
+---
+
+Would you like me to write the next experiment (**Genetic Algorithm**) in the same format next?

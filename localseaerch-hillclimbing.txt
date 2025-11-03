@@ -1,0 +1,102 @@
+## **Experiment No. 5 — Apply Local Search Methods on Given Problem**
+
+### **Aim:**
+
+To apply **Local Search Algorithms** such as **Hill Climbing** to find an optimal solution for a given problem using heuristic evaluation.
+
+---
+
+### **Algorithm: Hill Climbing Search**
+
+**Concept:**
+Hill Climbing is an **iterative improvement algorithm** that starts with an arbitrary solution and continuously moves towards a better solution based on a heuristic function, until no improvement is possible.
+It is suitable for **optimization problems** where the goal is to reach a peak (maximum value) or valley (minimum value).
+
+---
+
+### **Algorithm Steps (Pseudo Code)**
+
+1. Start with a **random initial state**.
+2. Evaluate the **heuristic value** of the current state.
+3. Generate all **neighbor states**.
+4. Evaluate the heuristic of each neighbor.
+5. If a **neighbor has a better heuristic value**, move to that state.
+6. Repeat steps 2–5 until **no better neighbor** exists (local optimum).
+7. Return the current state as the best-found solution.
+
+---
+
+### **Solved Example**
+
+**Problem:**
+Find the maximum value of the function
+[
+f(x) = -x^2 + 6x
+]
+for integer values of ( x ) in range [0, 10].
+
+**Heuristic Function:**
+( h(x) = f(x) )
+
+**Expected Solution:**
+f(x) = -x² + 6x
+→ Maximum occurs at x = 3
+→ f(3) = 9
+
+---
+
+### **Python Implementation**
+
+import random
+
+# Objective function (heuristic)
+def f(x):
+    return -x**2 + 6*x  # quadratic hill
+
+# Hill Climbing Algorithm
+def hill_climbing():
+    current_x = random.randint(0, 10)
+    current_val = f(current_x)
+
+    print(f"Starting at x = {current_x}, f(x) = {current_val}")
+
+    while True:
+        # Generate neighbors
+        neighbors = [current_x - 1, current_x + 1]
+        neighbors = [x for x in neighbors if 0 <= x <= 10]
+
+        # Evaluate neighbors
+        next_x = max(neighbors, key=f)
+        next_val = f(next_x)
+
+        if next_val <= current_val:
+            print(f"Reached peak at x = {current_x}, f(x) = {current_val}")
+            break
+
+        print(f"Moving from x = {current_x} → x = {next_x}")
+        current_x, current_val = next_x, next_val
+
+# Execution
+if __name__ == "__main__":
+    hill_climbing()
+```
+
+---
+
+### **Sample Output**
+
+```
+Starting at x = 1, f(x) = 5
+Moving from x = 1 → x = 2
+Moving from x = 2 → x = 3
+Reached peak at x = 3, f(x) = 9
+```
+
+---
+
+### **Conclusion**
+
+Local search algorithms like **Hill Climbing** focus on **incremental improvement** rather than exhaustive search.
+They are efficient for large or continuous spaces where a global model is impractical.
+However, they may get **stuck in local maxima**, **plateaus**, or **ridges**.
+Despite these limitations, local search is fundamental in **AI optimization**, **machine learning parameter tuning**, and **robot path planning** — showcasing how intelligent systems can learn to “climb” toward better solutions using heuristic feedback.
